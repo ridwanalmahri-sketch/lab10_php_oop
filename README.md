@@ -31,6 +31,7 @@ Praktikum 11 menambahkan class `Auth`, modul `auth` (register, login, logout), `
    - Restart Apache.
 4. Siapkan database (lihat bagian berikutnya).
 5. Buka `http://localhost/lab10_php_oop/artikel/index`.
+<img width="1912" height="875" alt="image" src="https://github.com/user-attachments/assets/91c02e5e-06d0-452d-8373-c0ea63abb0a2" />
 
 ## Konfigurasi Database
 
@@ -205,7 +206,10 @@ Respons 201:
 
 1. Pastikan Apache dan MySQL berjalan dan database sudah diimport (`database_lengkap.sql`).
 2. Buka `http://localhost/lab10_php_oop/api/artikel.php` untuk melihat JSON.
+<img width="1919" height="186" alt="image" src="https://github.com/user-attachments/assets/a9d07109-f757-4063-9157-623ffa33efde" />
+
 3. Buka `http://localhost/lab10_php_oop/artikel/api-demo` untuk halaman pemanggil API (Fetch). Login dulu agar bisa menambah, mengubah, dan menghapus artikel.
+<img width="1919" height="880" alt="image" src="https://github.com/user-attachments/assets/dcbbf84a-ee1a-43a4-b427-08aba285cbbc" />
 
 ## Alur Kerja Aplikasi
 
@@ -233,13 +237,12 @@ Response HTML ke Browser
 
 **Class Mobil** - `http://localhost/lab10_php_oop/mobil.php`
 
-![Class Mobil](screenshots/01-class-mobil.png)
+<img width="1919" height="422" alt="image" src="https://github.com/user-attachments/assets/80769c9d-0722-4e59-9990-1489bc4890b2" />
 
 **Latihan 1: class Mahasiswa** - `http://localhost/lab10_php_oop/latihan1_mahasiswa.php`
 
 Tiga object dibuat dengan data berbeda. Setelah program studi Andi diubah, Budi dan Citra tidak berubah, membuktikan object bersifat independen.
-
-![Class Mahasiswa](screenshots/02-latihan1-mahasiswa.png)
+<img width="1919" height="602" alt="image" src="https://github.com/user-attachments/assets/71b0066d-924b-44f0-88a2-24fac9a14b9c" />
 
 ### 2. Class Form
 
@@ -251,7 +254,8 @@ Tiga object dibuat dengan data berbeda. Setelah program studi Andi diubah, Budi 
 
 Semua tipe input tampil: text, password, date, radio, select, checkbox, dan textarea.
 
-![Penggunaan Form](screenshots/04-penggunaan-form.png)
+<img width="1919" height="456" alt="image" src="https://github.com/user-attachments/assets/0bbf0af8-70ca-40f3-83c9-018ed215fcd8" />
+
 
 **Hasil pengiriman data (checkbox lebih dari satu nilai)**
 
