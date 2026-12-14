@@ -233,210 +233,82 @@ Response HTML ke Browser
 
 ## Langkah Pengujian dan Hasil
 
-### 1. Class dan Object
+### 1. Class dan Object (Praktikum 10)
 
 **Class Mobil** - `http://localhost/lab10_php_oop/mobil.php`
 
 <img width="1919" height="422" alt="image" src="https://github.com/user-attachments/assets/80769c9d-0722-4e59-9990-1489bc4890b2" />
 
-**Latihan 1: class Mahasiswa** - `http://localhost/lab10_php_oop/latihan1_mahasiswa.php`
+**Class Mahasiswa** - `http://localhost/lab10_php_oop/latihan1_mahasiswa.php`
 
-Tiga object dibuat dengan data berbeda. Setelah program studi Andi diubah, Budi dan Citra tidak berubah, membuktikan object bersifat independen.
+Setelah program studi Andi diubah, Budi dan Citra tidak berubah, membuktikan object bersifat independen.
+
 <img width="1919" height="602" alt="image" src="https://github.com/user-attachments/assets/71b0066d-924b-44f0-88a2-24fac9a14b9c" />
 
-### 2. Class Form
-
-**Kode class Form** - `class/Form.php`
-
-![Kode class Form](screenshots/03-class-form-kode.png)
+### 2. Form dan Database
 
 **Penggunaan Form** - `http://localhost/lab10_php_oop/form_input.php`
 
-Semua tipe input tampil: text, password, date, radio, select, checkbox, dan textarea.
-
 <img width="1919" height="456" alt="image" src="https://github.com/user-attachments/assets/0bbf0af8-70ca-40f3-83c9-018ed215fcd8" />
-
-
-**Hasil pengiriman data (checkbox lebih dari satu nilai)**
-
-![Hasil POST Form](screenshots/05-form-hasil-post.png)
-
-### 3. Class Database
 
 **Koneksi Database** - `http://localhost/lab10_php_oop/test_koneksi.php`
 
-![Koneksi database berhasil](screenshots/06-koneksi-database.png)
+<img width="1919" height="153" alt="image" src="https://github.com/user-attachments/assets/c55d2af7-9898-4a2a-af35-2bca88bdf4eb" />
 
-**Insert user dengan prepared statement** - `http://localhost/lab10_php_oop/form_user.php`
+### 3. Struktur, Routing, dan CRUD
 
-![Form user dan pesan berhasil](screenshots/07-form-user.png)
+**Struktur direktori project**
 
-**Data tersimpan di tabel users (phpMyAdmin)**
+<img width="1846" height="804" alt="Screenshot 2026-12-14 145440" src="https://github.com/user-attachments/assets/7b70a406-4ab4-48eb-b615-9bafec6c9a80" />
+<img width="1846" height="804" alt="Screenshot 2026-12-14 145440" src="https://github.com/user-attachments/assets/f543f9ac-3e1f-4ab6-8475-5303769b1911" />
 
-![Tabel users](screenshots/08-tabel-users.png)
-
-### 4. Struktur Direktori, Template, dan Routing
-
-**Struktur direktori project di VS Code**
-
-![Struktur direktori](screenshots/09-struktur-direktori.png)
-
-**Template (header, sidebar, footer)**
-
-![Template](screenshots/10-template.png)
-
-**Routing** - `index.php` dengan whitelist route
-
-![Kode router](screenshots/11-routing-kode.png)
 
 **URL rewrite** - `http://localhost/lab10_php_oop/artikel/index` terbuka tanpa `index.php`
 
-![URL rewrite](screenshots/12-url-rewrite.png)
+<img width="1918" height="883" alt="image" src="https://github.com/user-attachments/assets/e4ee913c-cea8-4b82-8601-d7b0eaab929e" />
 
-### 5. Hasil Pengujian CRUD Artikel
 
-**Daftar artikel (Read)**
+**CRUD artikel** - daftar artikel dan validasi form (pesan kesalahan tampil, data input tidak hilang)
 
-![Daftar artikel](screenshots/13-artikel-index.png)
+<img width="1919" height="487" alt="image" src="https://github.com/user-attachments/assets/f11511c9-4f17-4636-bfbc-9c35e2c3ec06" />
 
-**Tambah artikel (Create)**
+**Halaman 404** - `http://localhost/lab10_php_oop/admin/rahasia`
 
-![Tambah artikel](screenshots/14-artikel-tambah.png)
+<img width="1918" height="476" alt="image" src="https://github.com/user-attachments/assets/809cefba-8c07-4a76-8c72-f1bbfa8ca5b8" />
 
-**Validasi server-side: pesan kesalahan tampil dan data input tidak hilang**
 
-![Validasi artikel](screenshots/15-artikel-validasi.png)
-
-**Ubah artikel (Update)**
-
-![Ubah artikel](screenshots/16-artikel-ubah.png)
-
-**Hapus artikel (Delete)**
-
-![Hapus artikel](screenshots/17-artikel-hapus.png)
-
-**Uji tanda kutip dan karakter khusus (prepared statement)**
-
-![Karakter khusus](screenshots/18-artikel-karakter-khusus.png)
-
-### 6. Latihan Pengayaan
-
-**A. Class Produk** - `http://localhost/lab10_php_oop/produk.php`
-
-![Class Produk](screenshots/19-class-produk.png)
-
-**D. Modul kategori** - daftar, tambah, dan ubah
-
-![Daftar kategori](screenshots/20-kategori-index.png)
-
-![Tambah dan ubah kategori](screenshots/21-kategori-tambah-ubah.png)
-
-**Menu kategori pada sidebar**
-
-![Sidebar kategori](screenshots/22-sidebar-kategori.png)
-
-### 7. Praktikum 11: Autentikasi
-
-**Struktur direktori Praktikum 11 (Auth.php, module/auth, module/dashboard)**
-
-![Struktur Praktikum 11](screenshots/24-struktur-praktikum11.png)
+### 4. Autentikasi (Praktikum 11)
 
 **Registrasi** - `http://localhost/lab10_php_oop/auth/register`
 
-![Form registrasi](screenshots/25-registrasi.png)
+<img width="1919" height="575" alt="image" src="https://github.com/user-attachments/assets/b90c1768-0457-4742-90e9-b1471dacec20" />
 
-**Validasi registrasi (password kurang dari 8 karakter, email sudah terdaftar)**
 
-![Validasi registrasi](screenshots/26-registrasi-validasi.png)
+**Password tersimpan sebagai hash** (phpMyAdmin, tabel `users`)
 
-**Password tersimpan sebagai hash di tabel users (phpMyAdmin)**
+<img width="1918" height="644" alt="image" src="https://github.com/user-attachments/assets/df5bde28-ee5f-4c3d-a873-eb7f7fdbcdf4" />
 
-![Hash password](screenshots/27-hash-password.png)
 
-**Login gagal (pesan umum)**
+**Akses dashboard tanpa login** (dialihkan ke halaman login)
 
-![Login gagal](screenshots/28-login-gagal.png)
+<img width="1919" height="440" alt="image" src="https://github.com/user-attachments/assets/97acb936-3f5f-4c70-a997-a14888bfd6d8" />
 
-**Login berhasil dan dashboard**
+### 5. REST API dan Fetch (Praktikum 12)
 
-![Dashboard](screenshots/29-dashboard.png)
+**JSON endpoint** - `http://localhost/lab10_php_oop/api/artikel.php`
 
-**Sidebar setelah login**
+<img width="1919" height="231" alt="image" src="https://github.com/user-attachments/assets/0e0ddc7f-30d4-479a-8c32-4a51adcc90a6" />
 
-![Sidebar login](screenshots/30-sidebar-login.png)
 
-**Halaman profil**
+**Halaman pemanggil API (Fetch)** - `http://localhost/lab10_php_oop/artikel/api-demo`
 
-![Profil](screenshots/31-profil.png)
+<img width="1919" height="880" alt="image" src="https://github.com/user-attachments/assets/3a9b196a-266b-450a-a25d-d842c53a8c41" />
 
-**Logout**
+**POST berhasil tanpa reload** (status 201, Network tab)
 
-![Logout](screenshots/32-logout.png)
+<img width="1919" height="985" alt="image" src="https://github.com/user-attachments/assets/2e5d6281-810b-4a00-81ad-56822d4e7fb1" />
 
-**Akses dashboard tanpa login (dialihkan ke halaman login)**
 
-![Akses tanpa login](screenshots/33-akses-tanpa-login.png)
+**POST tanpa login** (status 401, JSON bukan redirect HTML)
 
-**Pengujian role: admin membuka kelola pengguna**
-
-![Admin kelola](screenshots/34-admin-kelola.png)
-
-**Pengujian role: user biasa ditolak (403)**
-
-![Role 403](screenshots/35-role-403.png)
-
-### 8. Halaman 404
-
-Route yang tidak terdaftar, contoh `http://localhost/lab10_php_oop/admin/rahasia`, menampilkan 404 dengan template tetap tampil.
-
-![Halaman 404](screenshots/23-halaman-404.png)
-
-### 9. Praktikum 12: REST API dan Fetch
-
-**JSON endpoint GET** - `http://localhost/lab10_php_oop/api/artikel.php`
-
-![JSON endpoint](screenshots/36-json-endpoint.png)
-
-**Struktur direktori Praktikum 12 (api, assets/js, api-demo)**
-
-![Struktur Praktikum 12](screenshots/37-struktur-praktikum12.png)
-
-**Halaman pemanggil API (Fetch) menampilkan daftar artikel**
-
-![Halaman api-demo](screenshots/38-api-demo.png)
-
-**Network tab: request GET (URL, method, status 200, response)**
-
-![Network GET](screenshots/39-network-get.png)
-
-**POST berhasil tanpa reload (status 201) dan request payload di Network tab**
-
-![POST berhasil](screenshots/40-post-berhasil.png)
-
-**Data tersimpan di database (phpMyAdmin)**
-
-![Data di database](screenshots/41-data-database.png)
-
-**Penolakan input tidak valid (status 400)**
-
-![Validasi 400](screenshots/42-validasi-400.png)
-
-**Uji tanpa login (status 401, JSON bukan redirect HTML)**
-
-![Tanpa login 401](screenshots/43-tanpa-login-401.png)
-
-**Method tidak didukung (status 405)**
-
-![Method 405](screenshots/44-method-405.png)
-
-**Pengayaan: PUT/PATCH dan DELETE**
-
-![PUT dan DELETE](screenshots/45-put-delete.png)
-
-**Karakter HTML tampil sebagai teks (bukan dieksekusi)**
-
-![Karakter HTML](screenshots/46-karakter-html.png)
-
-**Error state saat database mati atau jaringan gagal**
-
-![Error state](screenshots/47-error-state.png)
+<img width="1919" height="1002" alt="image" src="https://github.com/user-attachments/assets/0e37433e-9f61-4f3a-a76c-ef46b8f540e4" />
