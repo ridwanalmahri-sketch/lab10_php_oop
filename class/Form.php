@@ -35,6 +35,7 @@ class Form
     public function displayForm()
     {
         echo '<form action="' . $this->e($this->action) . '" method="POST">';
+        if (class_exists("Auth", false)) echo Auth::csrfField(); // halaman mandiri tidak memuat Auth
         echo '<table>';
         foreach ($this->fields as $field) {
             $name = $this->e($field["name"]);

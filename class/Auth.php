@@ -1,6 +1,16 @@
 <?php
 class Auth
 {
+    public static function csrf()
+    {
+        return $_SESSION["csrf"] ?? ($_SESSION["csrf"] = bin2hex(random_bytes(32)));
+    }
+
+    public static function csrfField()
+    {
+        return '<input type="hidden" name="csrf" value="' . self::csrf() . '">';
+    }
+
     public static function check()
     {
         return isset($_SESSION["user"]);

@@ -46,6 +46,13 @@ $adminRoutes = [
     "admin/kelola"
 ];
 
+// Semua form POST wajib membawa token CSRF
+if ($_SERVER["REQUEST_METHOD"] === "POST"
+    && !(is_string($_POST["csrf"] ?? null) && hash_equals(Auth::csrf(), $_POST["csrf"]))) {
+    http_response_code(403);
+    exit("403 - Sesi formulir tidak valid. Muat ulang halaman lalu coba lagi.");
+}
+
 if (in_array($routeKey, $protectedRoutes, true)) {
     Auth::requireLogin();
 }

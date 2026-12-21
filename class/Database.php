@@ -92,6 +92,32 @@ class Database
         return $stmt->execute();
     }
 
+    // Modul 13: pencarian + pagination
+    public function cariArtikel($q, $page, $per, $sort)
+    {
+        // % dan _ dari pengguna dicari sebagai karakter biasa
+        $like = '%' . addcslashes($q, '%_\\') . '%';
+        $where = "WHERE a.judul LIKE ? OR a.isi LIKE ?";
+        $c = $this->conn->prepare("SELECT COUNT(*) FROM artikel a $where");
+        $c->bind_param("ss", $like, $like);
+        $c->execute();
+        $total = (int) $c->get_result()->fetch_row()[0];
+        $pages = max(1, (int) ceil($total / $per));
+        $page = min($page, $pages); // halaman di luar rentang
+        $offset = ($page - 1) * $per;
+        $s = $this->conn->prepare(
+            "SELECT a.id, a.judul, LEFT(a.isi, 140) AS isi, a.status, k.nama AS kategori
+             FROM artikel a LEFT JOIN kategori k ON a.kategori_id = k.id
+             $where ORDER BY a.id $sort LIMIT ? OFFSET ?"
+        );
+        $s->bind_param("ssii", $like, $like, $per, $offset);
+        $s->execute();
+        return [
+            'data' => $s->get_result()->fetch_all(MYSQLI_ASSOC),
+            'pagination' => ['current_page' => $page, 'per_page' => $per, 'total' => $total, 'total_pages' => $pages]
+        ];
+    }
+
     /* ---------- KATEGORI ---------- */
     public function getAllKategori()
     {

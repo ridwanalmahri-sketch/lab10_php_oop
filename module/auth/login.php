@@ -32,7 +32,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <?php if ($pesan !== ""): ?>
     <div class="pesan"><?= htmlspecialchars($pesan, ENT_QUOTES, "UTF-8") ?></div>
 <?php endif; ?>
-<form method="post">
+<form method="post" class="kartu">
+    <?= Auth::csrfField() ?>
     <p><label>Email</label><br>
     <input type="email" name="email" required></p>
     <p><label>Password</label><br>
