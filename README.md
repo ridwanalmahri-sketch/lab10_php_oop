@@ -13,20 +13,23 @@ Contoh CRUD yang dibuat: modul artikel (judul, kategori, status, tag, isi) dan m
 
 Praktikum 11 menambahkan class Auth, modul auth (register, login, logout), dashboard, profil, dan admin, serta memperluas Database. Halaman tambah, ubah, dan hapus data hanya bisa diakses setelah login, dan route admin/kelola hanya untuk role admin.
 
-Kebutuhan Perangkat
-XAMPP atau Laragon (PHP 7.4+, Apache dengan mod_rewrite, MySQL/MariaDB)
-Browser
-Visual Studio Code
-Git
-Instalasi
-Salin folder lab10_php_oop ke C:\xampp\htdocs\ (XAMPP) atau C:\laragon\www\ (Laragon). Nama folder harus persis lab10_php_oop.
-Jalankan Apache dan MySQL dari XAMPP Control Panel.
-Aktifkan mod_rewrite dan .htaccess di C:\xampp\apache\conf\httpd.conf:
-Pastikan baris LoadModule rewrite_module modules/mod_rewrite.so tidak diawali tanda #.
-Pada blok <Directory "C:/xampp/htdocs"> ubah AllowOverride None menjadi AllowOverride All.
-Restart Apache.
-Siapkan database (lihat bagian berikutnya).
-Buka http://localhost/lab10_php_oop/artikel/index.
+## Kebutuhan Perangkat
+
+- XAMPP atau Laragon (PHP 7.4+, Apache dengan `mod_rewrite`, MySQL/MariaDB)
+- Browser
+- Visual Studio Code
+- Git
+
+## Instalasi
+
+1. Salin folder `lab10_php_oop` ke `C:\xampp\htdocs\` (XAMPP) atau `C:\laragon\www\` (Laragon). Nama folder harus persis `lab10_php_oop`.
+2. Jalankan **Apache** dan **MySQL** dari XAMPP Control Panel.
+3. Aktifkan `mod_rewrite` dan `.htaccess` di `C:\xampp\apache\conf\httpd.conf`:
+   - Pastikan baris `LoadModule rewrite_module modules/mod_rewrite.so` tidak diawali tanda `#`.
+   - Pada blok `<Directory "C:/xampp/htdocs">` ubah `AllowOverride None` menjadi `AllowOverride All`.
+   - Restart Apache.
+4. Siapkan database (lihat bagian berikutnya).
+5. Buka `http://localhost/lab10_php_oop/artikel/index`.
 
 Tampilkan Gambar
 
@@ -161,29 +164,34 @@ Respons gagal
 
 json
 { "success": false, "message": "Judul dan isi wajib diisi" }
-Status HTTP yang digunakan
-Status	Kondisi
-200	Berhasil (GET, PUT, PATCH, DELETE)
-201	Data berhasil dibuat (POST)
-400	Input tidak valid (judul atau isi kosong, ID tidak valid, body bukan JSON)
-401	Belum login pada endpoint tulis
-403	Token CSRF tidak valid
-404	Artikel tidak ditemukan
-405	Method tidak didukung
-500	Kesalahan server (pesan umum, detail hanya di error log)
-Autentikasi dan keamanan
-Endpoint tulis (POST, PUT, PATCH, DELETE) memakai session login Praktikum 11. Tanpa login, balasan 401 berupa JSON, bukan redirect HTML.
-Perlindungan CSRF: token disimpan di session, ditanam di halaman demo (data-csrf), dan dikirim JavaScript lewat header X-CSRF-Token. Token yang salah menghasilkan 403.
-Validasi dilakukan di server dan semua query memakai prepared statement.
-Pesan error ke client bersifat umum, tidak membocorkan detail exception atau database.
-Data ditampilkan di halaman dengan textContent, sehingga karakter HTML tampil sebagai teks.
-Cara menjalankan
-Pastikan Apache dan MySQL berjalan dan database sudah diimport (database_lengkap.sql).
-Buka http://localhost/lab10_php_oop/api/artikel.php untuk melihat JSON.
+```
 
-Tampilkan Gambar
+### Status HTTP yang digunakan
 
-Buka http://localhost/lab10_php_oop/artikel/api-demo untuk halaman pemanggil API (Fetch). Login dulu agar bisa menambah, mengubah, dan menghapus artikel.
+| Status | Kondisi |
+|---|---|
+| 200 | Berhasil (GET, PUT, PATCH, DELETE) |
+| 201 | Data berhasil dibuat (POST) |
+| 400 | Input tidak valid (judul atau isi kosong, ID tidak valid, body bukan JSON) |
+| 401 | Belum login pada endpoint tulis |
+| 403 | Token CSRF tidak valid |
+| 404 | Artikel tidak ditemukan |
+| 405 | Method tidak didukung |
+| 500 | Kesalahan server (pesan umum, detail hanya di error log) |
+
+### Autentikasi dan keamanan
+
+- Endpoint tulis (POST, PUT, PATCH, DELETE) memakai session login Praktikum 11. Tanpa login, balasan **401 berupa JSON**, bukan redirect HTML.
+- Perlindungan CSRF: token disimpan di session, ditanam di halaman demo (`data-csrf`), dan dikirim JavaScript lewat header `X-CSRF-Token`. Token yang salah menghasilkan 403.
+- Validasi dilakukan di server dan semua query memakai prepared statement.
+- Pesan error ke client bersifat umum, tidak membocorkan detail exception atau database.
+- Data ditampilkan di halaman dengan `textContent`, sehingga karakter HTML tampil sebagai teks.
+
+### Cara menjalankan
+
+1. Pastikan Apache dan MySQL berjalan dan database sudah diimport (`database_lengkap.sql`).
+2. Buka `http://localhost/lab10_php_oop/api/artikel.php` untuk melihat JSON.
+3. Buka `http://localhost/lab10_php_oop/artikel/api-demo` untuk halaman pemanggil API (Fetch). Login dulu agar bisa menambah, mengubah, dan menghapus artikel.
 
 Tampilkan Gambar
 
@@ -208,111 +216,210 @@ Langkah Pengujian dan Hasil
 
 Class Mobil - http://localhost/lab10_php_oop/mobil.php
 
-Tampilkan Gambar
+### 1. Class dan Object
 
 Class Mahasiswa - http://localhost/lab10_php_oop/latihan1_mahasiswa.php
 
-Setelah program studi Andi diubah, Budi dan Citra tidak berubah, membuktikan object bersifat independen.
+![Class Mobil](screenshots/01-class-mobil.png)
 
-Tampilkan Gambar
+**Latihan 1: class Mahasiswa** - `http://localhost/lab10_php_oop/latihan1_mahasiswa.php`
 
-2. Form dan Database
+Tiga object dibuat dengan data berbeda. Setelah program studi Andi diubah, Budi dan Citra tidak berubah, membuktikan object bersifat independen.
 
-Penggunaan Form - http://localhost/lab10_php_oop/form_input.php
+![Class Mahasiswa](screenshots/02-latihan1-mahasiswa.png)
 
-Tampilkan Gambar
+### 2. Class Form
 
-Koneksi Database - http://localhost/lab10_php_oop/test_koneksi.php
+**Kode class Form** - `class/Form.php`
 
-Tampilkan Gambar
+![Kode class Form](screenshots/03-class-form-kode.png)
 
 3. Struktur, Routing, dan CRUD
 
-Struktur direktori project
+Semua tipe input tampil: text, password, date, radio, select, checkbox, dan textarea.
 
-Tampilkan Gambar Tampilkan Gambar
+![Penggunaan Form](screenshots/04-penggunaan-form.png)
 
-URL rewrite - http://localhost/lab10_php_oop/artikel/index terbuka tanpa index.php
+**Hasil pengiriman data (checkbox lebih dari satu nilai)**
 
-Tampilkan Gambar
+![Hasil POST Form](screenshots/05-form-hasil-post.png)
 
-CRUD artikel - daftar artikel dan validasi form (pesan kesalahan tampil, data input tidak hilang)
-
-Tampilkan Gambar
-
-Halaman 404 - http://localhost/lab10_php_oop/admin/rahasia
+### 3. Class Database
 
 Tampilkan Gambar
 
-4. Autentikasi (Praktikum 11)
+![Koneksi database berhasil](screenshots/06-koneksi-database.png)
 
-Registrasi - http://localhost/lab10_php_oop/auth/register
+**Insert user dengan prepared statement** - `http://localhost/lab10_php_oop/form_user.php`
 
-Tampilkan Gambar
+![Form user dan pesan berhasil](screenshots/07-form-user.png)
 
-Password tersimpan sebagai hash (phpMyAdmin, tabel users)
+**Data tersimpan di tabel users (phpMyAdmin)**
 
-Tampilkan Gambar
+![Tabel users](screenshots/08-tabel-users.png)
 
-Akses dashboard tanpa login (dialihkan ke halaman login)
+### 4. Struktur Direktori, Template, dan Routing
 
-Tampilkan Gambar
+**Struktur direktori project di VS Code**
 
-5. REST API dan Fetch (Praktikum 12)
+![Struktur direktori](screenshots/09-struktur-direktori.png)
 
-JSON endpoint - http://localhost/lab10_php_oop/api/artikel.php
+**Template (header, sidebar, footer)**
 
-Tampilkan Gambar
+![Template](screenshots/10-template.png)
 
-Halaman pemanggil API (Fetch) - http://localhost/lab10_php_oop/artikel/api-demo
+**Routing** - `index.php` dengan whitelist route
 
-Tampilkan Gambar
+![Kode router](screenshots/11-routing-kode.png)
 
-POST berhasil tanpa reload (status 201, Network tab)
+**URL rewrite** - `http://localhost/lab10_php_oop/artikel/index` terbuka tanpa `index.php`
 
-Tampilkan Gambar
+![URL rewrite](screenshots/12-url-rewrite.png)
 
-POST tanpa login (status 401, JSON bukan redirect HTML)
+### 5. Hasil Pengujian CRUD Artikel
 
-Tampilkan Gambar
+**Daftar artikel (Read)**
 
-Praktikum 13: Testing, Debugging, Performa, dan Usability
+![Daftar artikel](screenshots/13-artikel-index.png)
 
-Laporan lengkap: LAPORAN_PRAKTIKUM_13.md.
+**Tambah artikel (Create)**
 
-Fitur dan perbaikan
-Daftar artikel: pencarian judul dan isi (debounce 350 ms), tombol halaman bernomor, pilihan 5/10/20 data, urutan terbaru/terlama.
-Semua form POST aplikasi utama memakai token CSRF.
-Tampilan baru yang responsif (assets/css/app.css).
-database_lengkap.sql untuk instalasi baru. Akun uji: admin@test.local dan user@test.local, password Uji12345! (hanya untuk localhost).
-Endpoint daftar artikel
+![Tambah artikel](screenshots/14-artikel-tambah.png)
 
-GET /lab10_php_oop/api/artikel-list.php?q=php&page=1&per_page=10&sort=baru
+**Validasi server-side: pesan kesalahan tampil dan data input tidak hilang**
 
-Respons JSON berisi success, data, dan pagination (current_page, per_page, total, total_pages).
+![Validasi artikel](screenshots/15-artikel-validasi.png)
 
-Hasil pengujian
+**Ubah artikel (Update)**
 
-TC-01 s.d. TC-10 dan AJ-01 s.d. AJ-08 berstatus PASS (Chromium headless, PHP built-in server, MariaDB, 200 artikel uji). Ukuran halaman daftar turun dari 62.313 ke 10.519 byte, sedangkan jumlah request naik dari 1 ke 4. Usability, Lighthouse, dan pengujian di XAMPP belum dilakukan.
+![Ubah artikel](screenshots/16-artikel-ubah.png)
 
-Bukti
+**Hapus artikel (Delete)**
 
-Halaman pertama
+![Hapus artikel](screenshots/17-artikel-hapus.png)
 
-Halaman pertama
+**Uji tanda kutip dan karakter khusus (prepared statement)**
 
-Halaman berikutnya
+![Karakter khusus](screenshots/18-artikel-karakter-khusus.png)
 
-Halaman berikutnya
+### 6. Latihan Pengayaan
 
-Pencarian cocok
+**A. Class Produk** - `http://localhost/lab10_php_oop/produk.php`
 
-Pencarian cocok
+![Class Produk](screenshots/19-class-produk.png)
 
-Pencarian tidak ditemukan
+**D. Modul kategori** - daftar, tambah, dan ubah
 
-Tidak ditemukan
+![Daftar kategori](screenshots/20-kategori-index.png)
 
-Request gagal (simulasi)
+![Tambah dan ubah kategori](screenshots/21-kategori-tambah-ubah.png)
 
-Request gagal
+**Menu kategori pada sidebar**
+
+![Sidebar kategori](screenshots/22-sidebar-kategori.png)
+
+### 7. Praktikum 11: Autentikasi
+
+**Struktur direktori Praktikum 11 (Auth.php, module/auth, module/dashboard)**
+
+![Struktur Praktikum 11](screenshots/24-struktur-praktikum11.png)
+
+**Registrasi** - `http://localhost/lab10_php_oop/auth/register`
+
+![Form registrasi](screenshots/25-registrasi.png)
+
+**Validasi registrasi (password kurang dari 8 karakter, email sudah terdaftar)**
+
+![Validasi registrasi](screenshots/26-registrasi-validasi.png)
+
+**Password tersimpan sebagai hash di tabel users (phpMyAdmin)**
+
+![Hash password](screenshots/27-hash-password.png)
+
+**Login gagal (pesan umum)**
+
+![Login gagal](screenshots/28-login-gagal.png)
+
+**Login berhasil dan dashboard**
+
+![Dashboard](screenshots/29-dashboard.png)
+
+**Sidebar setelah login**
+
+![Sidebar login](screenshots/30-sidebar-login.png)
+
+**Halaman profil**
+
+![Profil](screenshots/31-profil.png)
+
+**Logout**
+
+![Logout](screenshots/32-logout.png)
+
+**Akses dashboard tanpa login (dialihkan ke halaman login)**
+
+![Akses tanpa login](screenshots/33-akses-tanpa-login.png)
+
+**Pengujian role: admin membuka kelola pengguna**
+
+![Admin kelola](screenshots/34-admin-kelola.png)
+
+**Pengujian role: user biasa ditolak (403)**
+
+![Role 403](screenshots/35-role-403.png)
+
+### 8. Halaman 404
+
+Route yang tidak terdaftar, contoh `http://localhost/lab10_php_oop/admin/rahasia`, menampilkan 404 dengan template tetap tampil.
+
+![Halaman 404](screenshots/23-halaman-404.png)
+
+### 9. Praktikum 12: REST API dan Fetch
+
+**JSON endpoint GET** - `http://localhost/lab10_php_oop/api/artikel.php`
+
+![JSON endpoint](screenshots/36-json-endpoint.png)
+
+**Struktur direktori Praktikum 12 (api, assets/js, api-demo)**
+
+![Struktur Praktikum 12](screenshots/37-struktur-praktikum12.png)
+
+**Halaman pemanggil API (Fetch) menampilkan daftar artikel**
+
+![Halaman api-demo](screenshots/38-api-demo.png)
+
+**Network tab: request GET (URL, method, status 200, response)**
+
+![Network GET](screenshots/39-network-get.png)
+
+**POST berhasil tanpa reload (status 201) dan request payload di Network tab**
+
+![POST berhasil](screenshots/40-post-berhasil.png)
+
+**Data tersimpan di database (phpMyAdmin)**
+
+![Data di database](screenshots/41-data-database.png)
+
+**Penolakan input tidak valid (status 400)**
+
+![Validasi 400](screenshots/42-validasi-400.png)
+
+**Uji tanpa login (status 401, JSON bukan redirect HTML)**
+
+![Tanpa login 401](screenshots/43-tanpa-login-401.png)
+
+**Method tidak didukung (status 405)**
+
+![Method 405](screenshots/44-method-405.png)
+
+**Pengayaan: PUT/PATCH dan DELETE**
+
+![PUT dan DELETE](screenshots/45-put-delete.png)
+
+**Karakter HTML tampil sebagai teks (bukan dieksekusi)**
+
+![Karakter HTML](screenshots/46-karakter-html.png)
+
+**Error state saat database mati atau jaringan gagal**
+
+![Error state](screenshots/47-error-state.png)
