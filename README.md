@@ -1,4 +1,4 @@
-# Lab10Web
+# Lab10Web_PHP_OOP
 
 Aplikasi praktikum Pemrograman Web berbasis PHP yang menerapkan pemrograman berorientasi objek, struktur aplikasi modular, autentikasi pengguna, REST API, dan pengujian fitur.
 
