@@ -136,18 +136,21 @@ Halaman daftar artikel:
 ```text
 http://localhost/lab10_php_oop/artikel/index
 ```
+<img width="1919" height="993" alt="image" src="https://github.com/user-attachments/assets/a8baa54e-c102-4310-9665-6017ee15d3d2" />
 
 Halaman demo Fetch API:
 
 ```text
 http://localhost/lab10_php_oop/artikel/api-demo
 ```
+<img width="1906" height="987" alt="image" src="https://github.com/user-attachments/assets/10771de7-a93d-409f-9dc0-d3c31756aeb6" />
 
 Endpoint REST API:
 
 ```text
 http://localhost/lab10_php_oop/api/artikel.php
 ```
+<img width="1919" height="534" alt="image" src="https://github.com/user-attachments/assets/8ef4841d-0592-4064-bb1f-e948acedb7bd" />
 
 ## 4. Struktur Direktori
 
@@ -285,6 +288,7 @@ Base URL aplikasi:
 ```text
 http://localhost/lab10_php_oop
 ```
+<img width="1917" height="561" alt="image" src="https://github.com/user-attachments/assets/e8ebaf23-c4ac-4afa-ae16-f3b9d7caf648" />
 
 | Route | Method | Fungsi | Akses |
 |---|---|---|---|
@@ -439,6 +443,7 @@ Pengujian dilakukan untuk memastikan setiap fitur aplikasi berjalan sesuai fungs
 ```text
 http://localhost/lab10_php_oop
 ```
+<img width="1919" height="634" alt="image" src="https://github.com/user-attachments/assets/6e6395bf-36fe-4a6f-9a9f-e039f0a04b40" />
 
 ### 10.1. Praktikum 10 — OOP, Form, Database, dan CRUD
 
@@ -490,6 +495,7 @@ http://localhost/lab10_php_oop
 ```text
 http://localhost/lab10_php_oop/api/artikel.php
 ```
+<img width="1919" height="508" alt="image" src="https://github.com/user-attachments/assets/aaa37941-423f-4571-99ff-1f9fc65382dd" />
 
 | No. | Pengujian | Method | URL | Hasil yang Diharapkan |
 |---|---|---|---|---|
