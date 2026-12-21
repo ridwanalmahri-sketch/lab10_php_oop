@@ -1,92 +1,157 @@
-Lab10Web_php_oop
-Aplikasi praktikum Pemrograman Web berbasis PHP yang mencakup pemrograman berorientasi objek, arsitektur modular, autentikasi, REST API, dan pengujian aplikasi.
-Informasi	Detail
-Mata kuliah	Pemrograman Web
-Cakupan	Praktikum 10, 11, 12, dan 13
-Nama	M.Ridwan Al Mahri
-NIM	312510157
-Kelas	I251B
-1. Gambaran Umum
-Lab10Web merupakan project praktikum untuk menerapkan konsep PHP OOP dalam aplikasi web yang memiliki pemisahan tanggung jawab antara class, module, dan template.
+# Lab10Web
 
-Aplikasi menggunakan index.php sebagai front controller. Setiap permintaan halaman diproses melalui mekanisme routing berbasis whitelist sebelum module yang sesuai dimuat. URL rewrite pada Apache digunakan agar alamat halaman tidak perlu menampilkan index.php.
+Aplikasi praktikum Pemrograman Web berbasis PHP yang menerapkan pemrograman berorientasi objek, struktur aplikasi modular, autentikasi pengguna, REST API, dan pengujian fitur.
 
-Fitur utama yang dikembangkan meliputi:
-- Class Form untuk membangun elemen formulir secara dinamis.
-- Class Database untuk mengelola koneksi dan operasi database menggunakan prepared statement.
-- Class Auth untuk menangani autentikasi pengguna.
-- Modul CRUD artikel dan kategori.
-- Registrasi, login, logout, session, serta pembatasan akses berdasarkan role.
-- REST API berbasis JSON dengan method GET, POST, PUT, PATCH, dan DELETE.
-- Pemanggilan API menggunakan Fetch API.
-- Pagination dan pencarian artikel melalui AJAX.
-- Pengujian validasi, respons HTTP, dan kondisi error.
-Project ini merupakan implementasi materi praktikum, bukan framework PHP mandiri.
-2. Teknologi dan Kebutuhan Sistem
-Komponen	Keterangan
-Bahasa backend	PHP 7.4 atau lebih baru
-Database	MySQL / MariaDB
-Web server	Apache
-URL rewrite	Apache mod_rewrite
-Frontend	HTML, CSS, JavaScript
-Komunikasi data	REST API, JSON, Fetch API
-Lingkungan pengembangan	XAMPP atau Laragon
-Editor	Visual Studio Code
-Pengelolaan database	phpMyAdmin
-Pastikan Apache, MySQL/MariaDB, dan ekstensi PHP yang dibutuhkan oleh konfigurasi lokal sudah tersedia sebelum menjalankan aplikasi.
-3. Instalasi
-3.1 Menempatkan project
-Salin folder project ke direktori web server. Nama folder pada contoh ini adalah lab10_php_oop.
+| Informasi | Detail |
+|---|---|
+| Mata kuliah | Pemrograman Web |
+| Praktikum | 10, 11, 12, dan 13 |
+| Nama | M.Ridwan Al Mahri |
+| NIM | 312510157 |
+| Kelas | I251B |
 
-XAMPP
+---
+
+## 1. Deskripsi
+
+Lab10Web merupakan project praktikum untuk menerapkan konsep PHP OOP dalam aplikasi web. Kode disusun dengan pemisahan antara class, module, dan template agar setiap bagian memiliki tanggung jawab yang jelas.
+
+Seluruh request halaman diproses melalui `index.php` sebagai *front controller*. Router memeriksa route berdasarkan whitelist sebelum memuat module yang sesuai. Apache `mod_rewrite` digunakan agar URL halaman tidak perlu menampilkan `index.php`.
+
+Fitur yang diimplementasikan:
+
+- Class `Form` untuk membangun elemen form secara dinamis.
+- Class `Database` untuk koneksi dan operasi database menggunakan prepared statement.
+- Class `Auth` untuk proses autentikasi pengguna.
+- CRUD artikel dan kategori.
+- Registrasi, login, logout, session, dan pembatasan akses berdasarkan role.
+- REST API artikel dengan respons JSON.
+- Fetch API untuk komunikasi asynchronous.
+- Pagination dan pencarian artikel menggunakan AJAX.
+- Pengujian validasi input, respons HTTP, dan kondisi error.
+
+## 2. Teknologi
+
+| Komponen | Teknologi |
+|---|---|
+| Backend | PHP 7.4+ |
+| Database | MySQL / MariaDB |
+| Web server | Apache |
+| URL rewrite | Apache `mod_rewrite` |
+| Frontend | HTML, CSS, JavaScript |
+| API | REST API, JSON, Fetch API |
+| Lingkungan lokal | XAMPP atau Laragon |
+| Editor | Visual Studio Code |
+| Database manager | phpMyAdmin |
+
+## 3. Instalasi
+
+### 3.1. Persiapan project
+
+Letakkan folder project dengan nama `lab10_php_oop` pada direktori web server.
+
+**XAMPP**
+
+```text
 C:\xampp\htdocs\lab10_php_oop
-Laragon
+```
+
+**Laragon**
+
+```text
 C:\laragon\www\lab10_php_oop
-3.2 Mengaktifkan URL rewrite
-Untuk XAMPP, buka file:
+```
+
+### 3.2. Aktifkan Apache mod_rewrite
+
+Untuk XAMPP, buka file berikut:
+
+```text
 C:\xampp\apache\conf\httpd.conf
-Pastikan baris berikut aktif dan tidak diawali tanda #:
+```
+
+Pastikan baris ini aktif dan tidak diawali tanda `#`:
+
+```apache
 LoadModule rewrite_module modules/mod_rewrite.so
-Pada konfigurasi direktori htdocs, pastikan AllowOverride menggunakan nilai All:
+```
+
+Pada konfigurasi direktori `htdocs`, gunakan `AllowOverride All`:
+
+```apache
 <Directory "C:/xampp/htdocs">
     AllowOverride All
 </Directory>
+```
+
 Simpan perubahan, kemudian restart Apache.
-3.3 Menjalankan service
+
+### 3.3. Jalankan service
+
 Buka XAMPP Control Panel atau Laragon, lalu jalankan Apache dan MySQL.
-3.4 Menyiapkan database
-Buka phpMyAdmin:
+
+### 3.4. Siapkan database
+
+Buka phpMyAdmin melalui alamat:
+
+```text
 http://localhost/phpmyadmin
-Tersedia dua cara untuk menyiapkan database.
+```
 
-Opsi A — Database lengkap
+Terdapat dua metode instalasi database.
 
-Import file database_lengkap.sql. File ini berisi struktur akhir Praktikum 10 dan 11, termasuk tabel users, kategori, dan artikel, beserta data contoh.
+**Opsi A — Import database lengkap**
 
-Apabila menggunakan file ini, proses import bertahap di Opsi B tidak perlu dilakukan.
+Import file `database_lengkap.sql`. File ini berisi tabel akhir Praktikum 10 dan 11, yaitu `users`, `kategori`, dan `artikel`, beserta data contoh.
 
-Opsi B — Database bertahap
-1. Import database.sql untuk membuat database latihan_oop, tabel, dan data contoh.
-2. Gunakan database_update.sql satu kali apabila database versi lama perlu diperbarui dengan tetap mempertahankan data.
-3. Jalankan database_praktikum11.sql satu kali untuk menambahkan kebutuhan autentikasi Praktikum 11.
-database_praktikum11.sql menambahkan kolom password_hash dan role pada tabel users. Sesuai dokumentasi project, akun uji lama yang belum menggunakan hash akan dihapus pada proses tersebut. Pastikan data penting sudah dicadangkan sebelum menjalankan perubahan database.
-3.5 Mengatur koneksi database
-Periksa konfigurasi pada config.php:
+Jika menggunakan opsi ini, langkah import bertahap pada Opsi B tidak perlu dilakukan.
+
+**Opsi B — Import bertahap**
+
+- Import `database.sql` untuk membuat database `latihan_oop`, tabel, dan data contoh.
+- Gunakan `database_update.sql` satu kali apabila database versi lama perlu diperbarui dengan tetap mempertahankan data.
+- Jalankan `database_praktikum11.sql` satu kali untuk menambahkan kebutuhan autentikasi Praktikum 11.
+
+`database_praktikum11.sql` menambahkan kolom `password_hash` dan `role` pada tabel `users`. Sesuai dokumentasi project, akun uji lama yang belum menggunakan hash akan dihapus. Cadangkan data sebelum menjalankan perubahan database.
+
+### 3.5. Konfigurasi database
+
+Periksa pengaturan pada `config.php`:
+
+```php
 $config = [
     "host"     => "localhost",
     "username" => "root",
     "password" => "",
     "db_name"  => "latihan_oop"
 ];
-Sesuaikan nilai username, password, dan db_name dengan konfigurasi MySQL/MariaDB pada komputer yang digunakan.
-3.6 Mengakses aplikasi
+```
+
+Sesuaikan username, password, dan nama database dengan konfigurasi MySQL/MariaDB di komputer yang digunakan.
+
+### 3.6. Jalankan aplikasi
+
 Halaman daftar artikel:
+
+```text
 http://localhost/lab10_php_oop/artikel/index
+```
+
 Halaman demo Fetch API:
+
+```text
 http://localhost/lab10_php_oop/artikel/api-demo
+```
+
 Endpoint REST API:
+
+```text
 http://localhost/lab10_php_oop/api/artikel.php
-4. Struktur Direktori
+```
+
+## 4. Struktur Direktori
+
+```text
 lab10_php_oop/
 ├── .htaccess
 ├── config.php
@@ -132,11 +197,17 @@ lab10_php_oop/
 │   └── footer.php
 ├── bukti/
 └── screenshots/
-Direktori class menyimpan class inti aplikasi. Direktori module berisi halaman dan proses berdasarkan fitur. Direktori template menyimpan komponen tampilan yang digunakan bersama. Folder api berisi endpoint, sedangkan assets menyimpan CSS dan JavaScript.
+```
 
-Dokumentasi gambar pada bagian pengujian menggunakan path screenshots/.... Pastikan file gambar tersedia pada path tersebut di repository. Jika gambar disimpan di folder bukti, sesuaikan path gambar pada README atau nama foldernya.
-5. Struktur Aplikasi dan Alur Request
-index.php berperan sebagai front controller. Permintaan halaman diarahkan melalui .htaccess, kemudian diproses oleh router. Router memeriksa route terhadap daftar yang diizinkan (whitelist) sebelum memuat module dan template.
+Direktori `class` menyimpan class inti aplikasi. Direktori `module` berisi halaman dan proses berdasarkan fitur. Direktori `template` menyimpan komponen tampilan bersama. Folder `api` berisi endpoint REST API, sedangkan `assets` menyimpan CSS dan JavaScript.
+
+Folder `bukti` dan `screenshots` ditampilkan sesuai dokumentasi project. Pastikan path gambar di bawah sesuai dengan nama folder dan file yang benar-benar ada di repository.
+
+## 5. Arsitektur dan Alur Request
+
+`index.php` berfungsi sebagai *front controller*. Request halaman diarahkan melalui `.htaccess`, kemudian diperiksa oleh router. Hanya route yang terdaftar pada whitelist yang akan diproses.
+
+```text
 Browser
    |
    | Request URL
@@ -144,100 +215,146 @@ Browser
 Apache + .htaccess
    |
    v
-index.php
+index.php (Front Controller)
    |
    +-- Memuat class yang diperlukan
    |
-   +-- Memeriksa route berdasarkan whitelist
+   +-- Memeriksa route (whitelist)
    |
    +-- Memuat template/header.php
    |
-   +-- Memuat module sesuai route
-   |       |
-   |       +-- Menggunakan class/Form.php
-   |       +-- Menggunakan class/Database.php
-   |       +-- Menggunakan class/Auth.php
+   +-- Memuat module berdasarkan route
+   |      |
+   |      +-- Form.php
+   |      +-- Database.php
+   |      +-- Auth.php
    |
    +-- Memuat template/footer.php
    |
    v
 Response ke Browser
-Pemisahan ini membuat pemrosesan request, operasi data, dan penyajian tampilan berada pada bagian yang berbeda.
-6. Modul yang Diimplementasikan
-Praktikum 10 — PHP OOP dan Modularisasi
-Implementasi pada tahap ini meliputi:
-- Class dan object, termasuk latihan class Mobil dan Mahasiswa.
-- Class Form untuk menghasilkan beberapa jenis elemen input.
-- Class Database untuk koneksi dan operasi data.
+```
+
+Pemisahan class, module, dan template memisahkan operasi data, alur aplikasi, dan penyajian tampilan.
+
+## 6. Implementasi Praktikum
+
+### Praktikum 10 — PHP OOP dan aplikasi modular
+
+- Class dan object, termasuk latihan class `Mobil` dan `Mahasiswa`.
+- Class `Form` untuk membuat elemen input secara dinamis.
+- Class `Database` untuk koneksi dan operasi database.
 - Integrasi form dengan database.
 - CRUD artikel dengan atribut judul, kategori, status, tag, dan isi.
 - Modul kategori.
 - Template header, sidebar, dan footer.
-- Front controller, whitelist routing, serta URL rewrite.
-Praktikum 11 — Autentikasi dan Hak Akses
-Tahap ini menambahkan class Auth dan modul autentikasi yang terdiri dari registrasi, login, dan logout.
+- Front controller, whitelist routing, dan URL rewrite.
 
-Fitur terkait meliputi:
+### Praktikum 11 — Autentikasi dan hak akses
+
+- Registrasi, login, dan logout.
 - Pengelolaan session pengguna.
-- Penyimpanan password dalam bentuk hash menggunakan password_hash().
-- Verifikasi password saat login.
-- Halaman dashboard dan profil.
-- Pembagian role admin dan user.
-- Pembatasan halaman pengelolaan pengguna untuk role admin.
+- Penyimpanan password menggunakan `password_hash()`.
+- Verifikasi password ketika login.
+- Dashboard dan halaman profil.
+- Role `admin` dan `user`.
+- Pembatasan halaman pengelolaan pengguna untuk admin.
 - Pembatasan akses halaman tertentu bagi pengguna yang belum login.
-Praktikum 12 — REST API dan Fetch API
-Aplikasi menyediakan endpoint artikel yang menghasilkan respons JSON. Operasi pengambilan dan perubahan data dilakukan melalui method HTTP yang sesuai.
 
-Halaman artikel/api-demo digunakan untuk mencoba pemanggilan API menggunakan Fetch API, termasuk operasi yang tidak memerlukan pemuatan ulang halaman.
-Praktikum 13 — Pengujian dan Pengembangan Lanjutan
-Tahap ini mencakup pengujian proses aplikasi, validasi, respons error, serta pengembangan daftar artikel dengan pagination dan pencarian AJAX.
-7. Daftar Route
+### Praktikum 12 — REST API dan Fetch API
+
+- Endpoint artikel dengan respons JSON.
+- Pengambilan daftar artikel dan detail artikel.
+- Operasi tambah, ubah, dan hapus melalui HTTP method.
+- Pemanggilan API menggunakan Fetch API.
+- Halaman demo API tanpa reload.
+- Validasi input dan perlindungan CSRF untuk endpoint tulis.
+
+### Praktikum 13 — Pengujian dan pengembangan lanjutan
+
+- Pengujian fitur dan validasi input.
+- Pemeriksaan respons ketika database atau jaringan bermasalah.
+- Pagination daftar artikel.
+- Pencarian artikel menggunakan AJAX.
+- Pemeriksaan request melalui browser Network tab.
+
+## 7. Daftar Route
+
 Base URL aplikasi:
+
+```text
 http://localhost/lab10_php_oop
-Route	Method	Fungsi	Ketentuan akses
-/artikel/index	GET	Menampilkan daftar artikel	Publik
-/artikel/tambah	GET/POST	Menambah artikel	Login
-/artikel/ubah?id=N	GET/POST	Mengubah artikel	Login
-/artikel/hapus	POST	Menghapus artikel	Login
-/kategori/index	GET	Menampilkan kategori	Publik
-/kategori/tambah	GET/POST	Menambah kategori	Login
-/kategori/ubah?id=N	GET/POST	Mengubah kategori	Login
-/auth/register	GET/POST	Registrasi pengguna	Publik
-/auth/login	GET/POST	Login pengguna	Publik
-/auth/logout	GET	Logout pengguna	Login
-/dashboard/index	GET	Dashboard	Login
-/profil/index	GET	Profil pengguna	Login
-/admin/kelola	GET	Pengelolaan pengguna	Admin
-/artikel/api-demo	GET	Halaman demo Fetch API	Halaman demo
-Route yang tidak terdaftar pada whitelist akan diarahkan ke halaman 404. Operasi tulis pada REST API juga memerlukan session login.
-8. Database dan Hak Akses
-8.1 Struktur tabel users
-Kolom	Tipe	Keterangan
-id	INT AUTO_INCREMENT	Primary key
-nama	VARCHAR(100)	Nama pengguna
-email	VARCHAR(120)	Email unik
-password_hash	VARCHAR(255)	Hash password
-role	VARCHAR(20)	Role pengguna, default user
-8.2 Mengatur role admin
-Form registrasi tidak menyediakan pilihan role. Pengaturan admin dilakukan melalui phpMyAdmin atau query SQL:
+```
+
+| Route | Method | Fungsi | Akses |
+|---|---|---|---|
+| `/artikel/index` | GET | Daftar artikel | Publik |
+| `/artikel/tambah` | GET/POST | Tambah artikel | Login |
+| `/artikel/ubah?id=N` | GET/POST | Ubah artikel | Login |
+| `/artikel/hapus` | POST | Hapus artikel | Login |
+| `/kategori/index` | GET | Daftar kategori | Publik |
+| `/kategori/tambah` | GET/POST | Tambah kategori | Login |
+| `/kategori/ubah?id=N` | GET/POST | Ubah kategori | Login |
+| `/auth/register` | GET/POST | Registrasi | Publik |
+| `/auth/login` | GET/POST | Login | Publik |
+| `/auth/logout` | GET | Logout | Login |
+| `/dashboard/index` | GET | Dashboard | Login |
+| `/profil/index` | GET | Profil | Login |
+| `/admin/kelola` | GET | Kelola pengguna | Admin |
+| `/artikel/api-demo` | GET | Demo Fetch API | Halaman demo |
+
+Route yang tidak terdaftar pada whitelist akan menampilkan halaman 404. Operasi tulis pada REST API memerlukan session login.
+
+## 8. Database dan Role Pengguna
+
+### 8.1. Struktur tabel `users`
+
+| Kolom | Tipe | Keterangan |
+|---|---|---|
+| `id` | INT AUTO_INCREMENT | Primary key |
+| `nama` | VARCHAR(100) | Nama pengguna |
+| `email` | VARCHAR(120) | Email unik |
+| `password_hash` | VARCHAR(255) | Hash password |
+| `role` | VARCHAR(20) | Role pengguna, default `user` |
+
+### 8.2. Mengatur role admin
+
+Form registrasi tidak menyediakan pilihan role. Pengaturan role admin dilakukan melalui phpMyAdmin:
+
+```sql
 UPDATE users
 SET role = 'admin'
 WHERE email = 'admin@example.com';
-Ganti admin@example.com dengan alamat email akun yang akan diberi role admin.
-9. Dokumentasi REST API
-9.1 Endpoint
-Endpoint utama:
+```
+
+Ganti `admin@example.com` dengan email akun yang akan diberi role admin.
+
+## 9. Dokumentasi REST API
+
+### 9.1. Endpoint
+
+```text
 http://localhost/lab10_php_oop/api/artikel.php
-Respons API menggunakan format JSON dengan header:
+```
+
+Respons menggunakan format JSON dengan header:
+
+```http
 Content-Type: application/json; charset=utf-8
-Method	URL	Operasi	Login	Status sukses
-GET	/api/artikel.php	Mengambil daftar artikel	Tidak	200
-GET	/api/artikel.php?id=N	Mengambil satu artikel	Tidak	200
-POST	/api/artikel.php	Menambahkan artikel	Ya	201
-PUT	/api/artikel.php?id=N	Mengganti judul dan isi artikel	Ya	200
-PATCH	/api/artikel.php?id=N	Memperbarui sebagian data	Ya	200
-DELETE	/api/artikel.php?id=N	Menghapus artikel	Ya	200
-9.2 Contoh respons GET
+```
+
+| Method | URL | Fungsi | Login | Status sukses |
+|---|---|---|---|---|
+| GET | `/api/artikel.php` | Daftar artikel | Tidak | 200 |
+| GET | `/api/artikel.php?id=N` | Detail artikel | Tidak | 200 |
+| POST | `/api/artikel.php` | Tambah artikel | Ya | 201 |
+| PUT | `/api/artikel.php?id=N` | Ganti judul dan isi | Ya | 200 |
+| PATCH | `/api/artikel.php?id=N` | Ubah sebagian data | Ya | 200 |
+| DELETE | `/api/artikel.php?id=N` | Hapus artikel | Ya | 200 |
+
+### 9.2. Contoh respons GET
+
+```json
 {
   "success": true,
   "data": [
@@ -253,154 +370,280 @@ DELETE	/api/artikel.php?id=N	Menghapus artikel	Ya	200
     }
   ]
 }
-9.3 Contoh request POST
-Request menggunakan Content-Type: application/json dan header token CSRF:
+```
+
+### 9.3. Contoh request POST
+
+Header request:
+
+```http
 Content-Type: application/json
 X-CSRF-Token: <token-csrf>
+```
+
 Body:
+
+```json
 {
   "judul": "Belajar API",
   "isi": "Isi artikel"
 }
-Contoh respons berhasil dengan status 201:
+```
+
+Contoh respons berhasil dengan status `201`:
+
+```json
 {
   "success": true,
   "message": "Artikel berhasil ditambahkan",
   "id": 3
 }
-9.4 Status HTTP
-Status	Keterangan
-200	Request berhasil
-201	Data berhasil dibuat
-400	Input tidak valid, ID tidak valid, atau body bukan JSON
-401	Pengguna belum login untuk endpoint tulis
-403	Token CSRF tidak valid
-404	Artikel tidak ditemukan
-405	HTTP method tidak didukung
-500	Kesalahan internal server
-9.5 Penanganan dan keamanan API
-Implementasi API menerapkan ketentuan berikut:
-- Operasi POST, PUT, PATCH, dan DELETE menggunakan session login.
-- Permintaan tulis menyertakan token CSRF melalui header X-CSRF-Token.
+```
+
+### 9.4. Status HTTP
+
+| Status | Keterangan |
+|---|---|
+| `200` | Request berhasil |
+| `201` | Data berhasil dibuat |
+| `400` | Input tidak valid, ID tidak valid, atau body bukan JSON |
+| `401` | Belum login untuk endpoint tulis |
+| `403` | Token CSRF tidak valid |
+| `404` | Artikel tidak ditemukan |
+| `405` | HTTP method tidak didukung |
+| `500` | Kesalahan internal server |
+
+### 9.5. Validasi dan keamanan API
+
+- Endpoint POST, PUT, PATCH, dan DELETE menggunakan session login.
+- Token CSRF dikirim melalui header `X-CSRF-Token`.
 - Validasi input dilakukan di sisi server.
 - Query database menggunakan prepared statement.
-- Pesan error yang dikirim ke client bersifat umum; detail exception disimpan pada error log.
-- Data dari API pada halaman demo ditampilkan menggunakan textContent agar konten HTML diperlakukan sebagai teks.
-9.6 Menjalankan demo
+- Pesan error untuk client tidak membocorkan detail exception atau database.
+- Data dari API ditampilkan menggunakan `textContent` agar konten HTML diperlakukan sebagai teks.
+
+### 9.6. Menjalankan demo API
+
 1. Pastikan Apache dan MySQL/MariaDB aktif.
 2. Pastikan database sudah diimport.
-3. Buka /api/artikel.php untuk melihat respons JSON.
-4. Buka /artikel/api-demo untuk mencoba pemanggilan API melalui Fetch.
-5. Login untuk menjalankan operasi tambah, ubah, dan hapus artikel.
-10. Hasil Pengujian
-Bagian ini mendokumentasikan hasil implementasi dan pengujian berdasarkan screenshot project. Gambar ditampilkan dari folder screenshots.
-<details>
-<summary><strong>Praktikum 10 — OOP, Form, Database, dan CRUD</strong></summary>
-Class Mobil
+3. Buka `/api/artikel.php` untuk melihat respons JSON.
+4. Buka `/artikel/api-demo` untuk mencoba Fetch API.
+5. Login untuk mencoba operasi tambah, ubah, dan hapus artikel.
 
-Class Mahasiswa
+## 10. Hasil Pengujian
+
+Screenshot berikut mendokumentasikan hasil implementasi dan pengujian project. Pastikan file gambar tersedia pada folder `screenshots` di repository agar dapat ditampilkan oleh GitHub.
+
+### 10.1. Praktikum 10 — OOP, Form, Database, dan CRUD
+
+**Class Mobil**
+
+![Class Mobil](screenshots/01-class-mobil.png)
+
+**Class Mahasiswa**
 
 Tiga object dibuat dengan data berbeda. Perubahan program studi pada object Andi tidak mengubah data object Budi dan Citra.
 
-Implementasi class Form
+![Class Mahasiswa](screenshots/02-latihan1-mahasiswa.png)
 
-Penggunaan Form
+**Kode class Form**
 
-Hasil pengiriman data form
+![Kode class Form](screenshots/03-class-form-kode.png)
 
-Pengujian koneksi database
+**Penggunaan Form**
 
-Insert user menggunakan prepared statement
+![Penggunaan Form](screenshots/04-penggunaan-form.png)
 
-Data pada tabel users
+**Hasil pengiriman data form**
 
-Struktur direktori project
+![Hasil POST Form](screenshots/05-form-hasil-post.png)
 
-Template aplikasi
+**Koneksi database**
 
-Implementasi routing
+![Koneksi database](screenshots/06-koneksi-database.png)
 
-URL rewrite
+**Insert user menggunakan prepared statement**
 
-Daftar artikel
+![Form user](screenshots/07-form-user.png)
 
-Tambah artikel
+**Data pada tabel users**
 
-Validasi input artikel
+![Tabel users](screenshots/08-tabel-users.png)
 
-Ubah artikel
+**Struktur direktori**
 
-Hapus artikel
+![Struktur direktori](screenshots/09-struktur-direktori.png)
 
-Pengujian tanda kutip dan karakter khusus
+**Template aplikasi**
 
-Class Produk
+![Template](screenshots/10-template.png)
 
-Modul kategori
+**Kode routing**
 
-Menu kategori pada sidebar
+![Kode router](screenshots/11-routing-kode.png)
 
-Halaman 404
+**URL rewrite**
 
-</details><details>
-<summary><strong>Praktikum 11 — Autentikasi dan Hak Akses</strong></summary>Struktur modul autentikasi
+![URL rewrite](screenshots/12-url-rewrite.png)
 
-Registrasi pengguna
+**Daftar artikel**
 
-Validasi registrasi
+![Daftar artikel](screenshots/13-artikel-index.png)
 
-Password tersimpan dalam bentuk hash
+**Tambah artikel**
 
-Login gagal
+![Tambah artikel](screenshots/14-artikel-tambah.png)
 
-Login berhasil dan dashboard
+**Validasi artikel**
 
-Sidebar setelah login
+![Validasi artikel](screenshots/15-artikel-validasi.png)
 
-Halaman profil
+**Ubah artikel**
 
-Logout
+![Ubah artikel](screenshots/16-artikel-ubah.png)
 
-Akses dashboard tanpa login
+**Hapus artikel**
 
-Admin mengakses halaman kelola pengguna
+![Hapus artikel](screenshots/17-artikel-hapus.png)
 
-User biasa ditolak dengan status 403
+**Pengujian karakter khusus**
 
-</details><details>
-<summary><strong>Praktikum 12 dan 13 — REST API, Fetch, dan Pengujian</strong></summary>Endpoint JSON
+![Karakter khusus](screenshots/18-artikel-karakter-khusus.png)
 
-Struktur file Praktikum 12
+**Class Produk**
 
-Halaman demo Fetch API
+![Class Produk](screenshots/19-class-produk.png)
 
-Pengujian request GET melalui Network tab
+**Daftar kategori**
 
-POST berhasil tanpa reload dengan status 201
+![Daftar kategori](screenshots/20-kategori-index.png)
 
-Data tersimpan pada database
+**Tambah dan ubah kategori**
 
-Penolakan input tidak valid dengan status 400
+![Tambah dan ubah kategori](screenshots/21-kategori-tambah-ubah.png)
 
-Permintaan tanpa login menghasilkan status 401
+**Menu kategori pada sidebar**
 
-HTTP method tidak didukung menghasilkan status 405
+![Sidebar kategori](screenshots/22-sidebar-kategori.png)
 
-Pengujian PUT/PATCH dan DELETE
+**Halaman 404**
 
-Karakter HTML ditampilkan sebagai teks
+![Halaman 404](screenshots/23-halaman-404.png)
 
-Error state ketika database atau jaringan bermasalah
+### 10.2. Praktikum 11 — Autentikasi dan hak akses
 
-</details>11. Catatan Penggunaan
-- Gunakan database_lengkap.sql untuk instalasi baru yang membutuhkan struktur akhir Praktikum 10 dan 11.
+**Struktur Praktikum 11**
+
+![Struktur Praktikum 11](screenshots/24-struktur-praktikum11.png)
+
+**Registrasi**
+
+![Form registrasi](screenshots/25-registrasi.png)
+
+**Validasi registrasi**
+
+![Validasi registrasi](screenshots/26-registrasi-validasi.png)
+
+**Password tersimpan sebagai hash**
+
+![Hash password](screenshots/27-hash-password.png)
+
+**Login gagal**
+
+![Login gagal](screenshots/28-login-gagal.png)
+
+**Dashboard setelah login**
+
+![Dashboard](screenshots/29-dashboard.png)
+
+**Sidebar setelah login**
+
+![Sidebar login](screenshots/30-sidebar-login.png)
+
+**Halaman profil**
+
+![Profil](screenshots/31-profil.png)
+
+**Logout**
+
+![Logout](screenshots/32-logout.png)
+
+**Akses dashboard tanpa login**
+
+![Akses tanpa login](screenshots/33-akses-tanpa-login.png)
+
+**Admin mengakses halaman kelola pengguna**
+
+![Admin kelola](screenshots/34-admin-kelola.png)
+
+**User biasa ditolak dengan status 403**
+
+![Role 403](screenshots/35-role-403.png)
+
+### 10.3. Praktikum 12 dan 13 — REST API, Fetch, dan pengujian
+
+**Endpoint JSON**
+
+![JSON endpoint](screenshots/36-json-endpoint.png)
+
+**Struktur Praktikum 12**
+
+![Struktur Praktikum 12](screenshots/37-struktur-praktikum12.png)
+
+**Halaman demo Fetch API**
+
+![Halaman api-demo](screenshots/38-api-demo.png)
+
+**Request GET melalui Network tab**
+
+![Network GET](screenshots/39-network-get.png)
+
+**POST berhasil tanpa reload dengan status 201**
+
+![POST berhasil](screenshots/40-post-berhasil.png)
+
+**Data tersimpan di database**
+
+![Data database](screenshots/41-data-database.png)
+
+**Validasi input dengan status 400**
+
+![Validasi 400](screenshots/42-validasi-400.png)
+
+**Request tanpa login dengan status 401**
+
+![Tanpa login 401](screenshots/43-tanpa-login-401.png)
+
+**HTTP method tidak didukung dengan status 405**
+
+![Method 405](screenshots/44-method-405.png)
+
+**Pengujian PUT/PATCH dan DELETE**
+
+![PUT dan DELETE](screenshots/45-put-delete.png)
+
+**Karakter HTML ditampilkan sebagai teks**
+
+![Karakter HTML](screenshots/46-karakter-html.png)
+
+**Error state ketika database atau jaringan gagal**
+
+![Error state](screenshots/47-error-state.png)
+
+## 11. Catatan
+
+- Gunakan `database_lengkap.sql` untuk instalasi baru dengan struktur akhir Praktikum 10 dan 11.
 - Cadangkan database sebelum menjalankan file SQL yang mengubah struktur atau menghapus data.
-- Sesuaikan config.php dengan kredensial database pada lingkungan masing-masing.
-- Pastikan mod_rewrite dan konfigurasi .htaccess aktif jika menggunakan route tanpa index.php.
-- Jangan menyimpan password, token, atau kredensial pribadi di repository.
-- Sertakan direktori gambar pengujian agar dokumentasi pada README dapat ditampilkan dengan benar.
-Author
-M.Ridwan Al Mahri
+- Sesuaikan `config.php` dengan kredensial database lokal.
+- Pastikan Apache `mod_rewrite` dan konfigurasi `.htaccess` aktif.
+- Jangan mengunggah password, token, atau kredensial pribadi ke repository.
+- Periksa kembali lokasi file screenshot agar seluruh gambar pada dokumentasi dapat dimuat.
+
+---
+
+## Author
+
+**M.Ridwan Al Mahri**  
 NIM 312510157 · Kelas I251B
 
-Project ini disusun sebagai dokumentasi implementasi Praktikum 10, 11, 12, dan 13 pada mata kuliah Pemrograman Web.
+Praktikum Pemrograman Web — Praktikum 10, 11, 12, dan 13.
