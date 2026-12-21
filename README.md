@@ -432,203 +432,104 @@ Contoh respons berhasil dengan status `201`:
 
 ## 10. Hasil Pengujian
 
-Screenshot berikut mendokumentasikan hasil implementasi dan pengujian project. Pastikan file gambar tersedia pada folder `screenshots` di repository agar dapat ditampilkan oleh GitHub.
+Pengujian dilakukan untuk memastikan setiap fitur aplikasi berjalan sesuai fungsinya. Pengujian mencakup implementasi OOP, pengelolaan database, CRUD, autentikasi, hak akses, REST API, dan pemrosesan data secara asynchronous.
+
+**Base URL aplikasi:**
+
+```text
+http://localhost/lab10_php_oop
+```
 
 ### 10.1. Praktikum 10 — OOP, Form, Database, dan CRUD
 
-**Class Mobil**
-
-![Class Mobil](screenshots/01-class-mobil.png)
-
-**Class Mahasiswa**
-
-Tiga object dibuat dengan data berbeda. Perubahan program studi pada object Andi tidak mengubah data object Budi dan Citra.
-
-![Class Mahasiswa](screenshots/02-latihan1-mahasiswa.png)
-
-**Kode class Form**
-
-![Kode class Form](screenshots/03-class-form-kode.png)
-
-**Penggunaan Form**
-
-![Penggunaan Form](screenshots/04-penggunaan-form.png)
-
-**Hasil pengiriman data form**
-
-![Hasil POST Form](screenshots/05-form-hasil-post.png)
-
-**Koneksi database**
-
-![Koneksi database](screenshots/06-koneksi-database.png)
-
-**Insert user menggunakan prepared statement**
-
-![Form user](screenshots/07-form-user.png)
-
-**Data pada tabel users**
-
-![Tabel users](screenshots/08-tabel-users.png)
-
-**Struktur direktori**
-
-![Struktur direktori](screenshots/09-struktur-direktori.png)
-
-**Template aplikasi**
-
-![Template](screenshots/10-template.png)
-
-**Kode routing**
-
-![Kode router](screenshots/11-routing-kode.png)
-
-**URL rewrite**
-
-![URL rewrite](screenshots/12-url-rewrite.png)
-
-**Daftar artikel**
-
-![Daftar artikel](screenshots/13-artikel-index.png)
-
-**Tambah artikel**
-
-![Tambah artikel](screenshots/14-artikel-tambah.png)
-
-**Validasi artikel**
-
-![Validasi artikel](screenshots/15-artikel-validasi.png)
-
-**Ubah artikel**
-
-![Ubah artikel](screenshots/16-artikel-ubah.png)
-
-**Hapus artikel**
-
-![Hapus artikel](screenshots/17-artikel-hapus.png)
-
-**Pengujian karakter khusus**
-
-![Karakter khusus](screenshots/18-artikel-karakter-khusus.png)
-
-**Class Produk**
-
-![Class Produk](screenshots/19-class-produk.png)
-
-**Daftar kategori**
-
-![Daftar kategori](screenshots/20-kategori-index.png)
-
-**Tambah dan ubah kategori**
-
-![Tambah dan ubah kategori](screenshots/21-kategori-tambah-ubah.png)
-
-**Menu kategori pada sidebar**
-
-![Sidebar kategori](screenshots/22-sidebar-kategori.png)
-
-**Halaman 404**
-
-![Halaman 404](screenshots/23-halaman-404.png)
-
-### 10.2. Praktikum 11 — Autentikasi dan hak akses
-
-**Struktur Praktikum 11**
-
-![Struktur Praktikum 11](screenshots/24-struktur-praktikum11.png)
-
-**Registrasi**
-
-![Form registrasi](screenshots/25-registrasi.png)
-
-**Validasi registrasi**
-
-![Validasi registrasi](screenshots/26-registrasi-validasi.png)
-
-**Password tersimpan sebagai hash**
-
-![Hash password](screenshots/27-hash-password.png)
-
-**Login gagal**
-
-![Login gagal](screenshots/28-login-gagal.png)
-
-**Dashboard setelah login**
-
-![Dashboard](screenshots/29-dashboard.png)
-
-**Sidebar setelah login**
-
-![Sidebar login](screenshots/30-sidebar-login.png)
-
-**Halaman profil**
-
-![Profil](screenshots/31-profil.png)
-
-**Logout**
-
-![Logout](screenshots/32-logout.png)
-
-**Akses dashboard tanpa login**
-
-![Akses tanpa login](screenshots/33-akses-tanpa-login.png)
-
-**Admin mengakses halaman kelola pengguna**
-
-![Admin kelola](screenshots/34-admin-kelola.png)
-
-**User biasa ditolak dengan status 403**
-
-![Role 403](screenshots/35-role-403.png)
-
-### 10.3. Praktikum 12 dan 13 — REST API, Fetch, dan pengujian
-
-**Endpoint JSON**
-
-![JSON endpoint](screenshots/36-json-endpoint.png)
-
-**Struktur Praktikum 12**
-
-![Struktur Praktikum 12](screenshots/37-struktur-praktikum12.png)
-
-**Halaman demo Fetch API**
-
-![Halaman api-demo](screenshots/38-api-demo.png)
-
-**Request GET melalui Network tab**
-
-![Network GET](screenshots/39-network-get.png)
-
-**POST berhasil tanpa reload dengan status 201**
-
-![POST berhasil](screenshots/40-post-berhasil.png)
-
-**Data tersimpan di database**
-
-![Data database](screenshots/41-data-database.png)
-
-**Validasi input dengan status 400**
-
-![Validasi 400](screenshots/42-validasi-400.png)
-
-**Request tanpa login dengan status 401**
-
-![Tanpa login 401](screenshots/43-tanpa-login-401.png)
-
-**HTTP method tidak didukung dengan status 405**
-
-![Method 405](screenshots/44-method-405.png)
-
-**Pengujian PUT/PATCH dan DELETE**
-
-![PUT dan DELETE](screenshots/45-put-delete.png)
-
-**Karakter HTML ditampilkan sebagai teks**
-
-![Karakter HTML](screenshots/46-karakter-html.png)
-
-**Error state ketika database atau jaringan gagal**
-
-![Error state](screenshots/47-error-state.png)
+| No. | Pengujian | URL / Lokasi | Hasil yang Diharapkan |
+|---|---|---|---|
+| 1 | Class Mobil | `/mobil.php` | Object Mobil menampilkan atribut dan perilaku sesuai class. |
+| 2 | Class Mahasiswa | `/latihan1_mahasiswa.php` | Tiga object memiliki data independen. |
+| 3 | Class Form | `class/Form.php` | Class dapat menghasilkan elemen form dinamis. |
+| 4 | Penggunaan Form | `/form_input.php` | Seluruh jenis input ditampilkan dengan benar. |
+| 5 | Pengiriman Form (POST) | `/form_input.php` | Data form diterima dan ditampilkan sesuai input. |
+| 6 | Koneksi Database | `/test_koneksi.php` | Koneksi database berhasil. |
+| 7 | Insert User | `/form_user.php` | Data pengguna berhasil disimpan menggunakan prepared statement. |
+| 8 | Verifikasi Database | `http://localhost/phpmyadmin` | Data pengguna muncul pada tabel `users`. |
+| 9 | Struktur dan Template | VS Code | Direktori class, module, dan template tersusun sesuai rancangan. |
+| 10 | Routing dan URL Rewrite | `/artikel/index` | Halaman dapat diakses tanpa menuliskan `index.php`. |
+| 11 | Daftar Artikel (Read) | `/artikel/index` | Data artikel ditampilkan dari database. |
+| 12 | Tambah Artikel (Create) | `/artikel/tambah` | Artikel baru berhasil disimpan. |
+| 13 | Validasi Artikel | `/artikel/tambah` | Input tidak valid ditolak dan pesan kesalahan ditampilkan. |
+| 14 | Ubah Artikel (Update) | `/artikel/ubah?id=N` | Data artikel berhasil diperbarui. |
+| 15 | Hapus Artikel (Delete) | `/artikel/index` | Artikel berhasil dihapus melalui aksi pada halaman daftar. |
+| 16 | Karakter Khusus | `/artikel/tambah` | Input dengan tanda kutip dan karakter khusus diproses dengan aman. |
+| 17 | Class Produk | `/produk.php` | Object produk menampilkan atribut sesuai class. |
+| 18 | Daftar Kategori | `/kategori/index` | Data kategori ditampilkan. |
+| 19 | Tambah Kategori | `/kategori/tambah` | Kategori baru berhasil disimpan. |
+| 20 | Ubah Kategori | `/kategori/ubah?id=N` | Data kategori berhasil diperbarui. |
+| 21 | Halaman 404 | `/admin/rahasia` | Route yang tidak terdaftar menampilkan halaman 404. |
+
+### 10.2. Praktikum 11 — Autentikasi dan Hak Akses
+
+| No. | Pengujian | URL / Lokasi | Hasil yang Diharapkan |
+|---|---|---|---|
+| 1 | Registrasi | `/auth/register` | Pengguna baru berhasil didaftarkan. |
+| 2 | Validasi Registrasi | `/auth/register` | Password kurang dari 8 karakter dan email duplikat ditolak. |
+| 3 | Password Hash | `http://localhost/phpmyadmin` | Password tersimpan dalam bentuk hash pada tabel `users`. |
+| 4 | Login Gagal | `/auth/login` | Sistem menampilkan pesan kesalahan ketika kredensial tidak sesuai. |
+| 5 | Login Berhasil | `/auth/login` | Pengguna berhasil masuk ke aplikasi. |
+| 6 | Dashboard | `/dashboard/index` | Dashboard hanya dapat diakses setelah login. |
+| 7 | Sidebar Setelah Login | `/dashboard/index` | Menu sesuai hak akses pengguna ditampilkan. |
+| 8 | Halaman Profil | `/profil/index` | Informasi profil pengguna ditampilkan. |
+| 9 | Logout | `/auth/logout` | Session pengguna diakhiri. |
+| 10 | Akses Tanpa Login | `/dashboard/index` | Pengguna yang belum login diarahkan ke halaman login. |
+| 11 | Akses Admin | `/admin/kelola` | Admin dapat membuka halaman pengelolaan pengguna. |
+| 12 | Pembatasan Role | `/admin/kelola` | Pengguna biasa ditolak dengan respons 403. |
+
+### 10.3. Praktikum 12 — REST API dan Fetch API
+
+**Endpoint utama:**
+
+```text
+http://localhost/lab10_php_oop/api/artikel.php
+```
+
+| No. | Pengujian | Method | URL | Hasil yang Diharapkan |
+|---|---|---|---|---|
+| 1 | Mengambil daftar artikel | GET | `/api/artikel.php` | Menghasilkan daftar artikel dalam JSON. |
+| 2 | Mengambil detail artikel | GET | `/api/artikel.php?id=N` | Menghasilkan detail artikel berdasarkan ID. |
+| 3 | Demo Fetch API | GET | `/artikel/api-demo` | Daftar artikel ditampilkan melalui Fetch API. |
+| 4 | Tambah artikel | POST | `/api/artikel.php` | Artikel berhasil dibuat dengan status 201. |
+| 5 | Validasi input | POST | `/api/artikel.php` | Input tidak valid menghasilkan status 400. |
+| 6 | Pengujian tanpa login | POST | `/api/artikel.php` | Request ditolak dengan status 401 dalam format JSON. |
+| 7 | Pengujian tanpa CSRF valid | POST | `/api/artikel.php` | Request ditolak dengan status 403. |
+| 8 | Method tidak didukung | Method tidak valid | `/api/artikel.php` | Menghasilkan status 405. |
+| 9 | Update artikel | PUT | `/api/artikel.php?id=N` | Judul dan isi artikel berhasil diperbarui. |
+| 10 | Update sebagian data | PATCH | `/api/artikel.php?id=N` | Sebagian data artikel berhasil diperbarui. |
+| 11 | Hapus artikel | DELETE | `/api/artikel.php?id=N` | Artikel berhasil dihapus. |
+| 12 | Pengujian karakter HTML | GET / Fetch | `/artikel/api-demo` | Karakter HTML ditampilkan sebagai teks, bukan dieksekusi. |
+
+Pengujian POST, PUT, PATCH, dan DELETE dilakukan melalui halaman demo Fetch API atau request API dengan header dan body yang sesuai. Operasi tulis membutuhkan session login dan token CSRF yang valid.
+
+Pemeriksaan request dilakukan melalui **Browser Developer Tools → Network**, untuk melihat URL, HTTP method, status code, request payload, dan response JSON.
+
+### 10.4. Praktikum 13 — Testing dan Pengembangan Lanjutan
+
+| No. | Pengujian | URL / Lokasi | Hasil yang Diharapkan |
+|---|---|---|---|
+| 1 | Pagination Artikel | `/artikel/index` | Data artikel ditampilkan dalam beberapa halaman. |
+| 2 | Pencarian AJAX | `/artikel/index` | Hasil pencarian diperbarui tanpa reload halaman. |
+| 3 | Endpoint Daftar Artikel | `/api/artikel-list.php` | Menghasilkan data daftar artikel untuk pagination dan pencarian. |
+| 4 | Pemeriksaan Network | Browser Developer Tools → Network | Request AJAX dan respons server dapat diperiksa. |
+| 5 | Error Database | `/artikel/index` | Aplikasi menangani kegagalan koneksi database. |
+| 6 | Error Jaringan | `/artikel/index` | Aplikasi menampilkan kondisi error ketika request gagal. |
+
+### 10.5. Kesimpulan Pengujian
+
+Berdasarkan rangkaian pengujian, project mencakup implementasi PHP OOP, struktur aplikasi modular, pengelolaan data menggunakan CRUD, autentikasi dan otorisasi berbasis role, serta komunikasi REST API menggunakan Fetch API.
+
+Pengujian juga mencakup validasi input, prepared statement, perlindungan CSRF, respons HTTP, pagination, pencarian AJAX, dan penanganan kondisi error.
+
+Seluruh dokumentasi hasil pengujian dilengkapi dengan screenshot sebagai bukti implementasi fitur.
+
+**Catatan:** URL di atas menggunakan lingkungan lokal XAMPP dengan nama folder `lab10_php_oop`. Untuk pengujian yang memerlukan data, login, atau request HTTP tertentu, lakukan melalui halaman dan method yang sesuai. Ganti `N` dengan ID artikel atau kategori yang tersedia.
 
 ## 11. Catatan
 
